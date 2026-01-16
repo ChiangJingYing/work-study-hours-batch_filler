@@ -64,6 +64,38 @@
   color: #333;
 }
 
+/* Tab 切換與開關 */
+.tabs-nav {
+  display: flex;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-btn.active {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
 /* 日曆區域 */
 .calendar-section {
   margin-bottom: 20px;
@@ -88,6 +120,7 @@
 .calendar-nav {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .calendar-nav button {
@@ -101,6 +134,59 @@
 
 .calendar-nav button:hover {
   background: #45a049;
+}
+
+/* Range Toggle Switch */
+.range-toggle-container {
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+  margin: 0 8px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked+.slider {
+  background-color: #4CAF50;
+}
+
+input:checked+.slider:before {
+  transform: translateX(20px);
 }
 
 .calendar-grid {
@@ -233,12 +319,92 @@
   font-size: 14px;
 }
 
+/* Auto Fill Schedule Styles */
+.schedule-list {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.schedule-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.schedule-row select {
+  padding: 4px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.btn-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-add {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-remove {
+  background-color: #dc3545;
+  color: white;
+}
+
+.auto-fill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.inline-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.inline-input-group label {
+  white-space: nowrap;
+}
+
+.inline-input-group input {
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+
 /* 按鈕組 */
 .button-group {
   display: flex;
   gap: 10px;
   justify-content: center;
   margin-top: 20px;
+  flex-wrap: wrap;
+  /* allow wrapping if buttons are many */
 }
 
 .btn {
@@ -356,4 +522,100 @@
 
 .error-message.active {
   display: block;
+}
+
+/* 預覽日曆模態視窗 (Z-Index higher than main modal) */
+.preview-cal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  display: none;
+}
+
+.preview-cal-overlay.active {
+  display: block;
+}
+
+.preview-cal-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+  z-index: 10001;
+  width: 800px;
+  max-width: 95%;
+  max-height: 90vh;
+  padding: 20px;
+  display: none;
+  overflow-y: auto;
+}
+
+.preview-cal-modal.active {
+  display: block;
+}
+
+/* Event Marker in Calendar */
+.cal-event-marker {
+  font-size: 10px;
+  background-color: #e3f2fd;
+  color: #1565c0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 95%;
+  text-align: center;
+}
+
+.preview-cal-modal .calendar-day {
+  min-height: 80px;
+  max-height: 120px;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.preview-cal-modal .calendar-day.has-events {
+  background-color: #fce4ec;
+  /* Light pink/red highlight for distinctiveness or user requested highlighter feeling */
+}
+
+/* Icon Image */
+.icon-img {
+  width: 40px;
+  height: 40px;
+  vertical-align: middle;
+}
+
+.cal-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #4CAF50;
+  padding-bottom: 10px;
+}
+
+.cal-title-section h2 {
+  margin: 0;
+  border: none;
+}
+
+.btn-cal-view {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 10px;
+  vertical-align: middle;
+  padding: 0;
 }

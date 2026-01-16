@@ -1,11 +1,9 @@
 {
   "manifest_version": 3,
   "name": "TCU工作表單批量填寫工具",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "批量填寫TCU助理工作表單的Chrome擴充功能",
-  "permissions": [
-    "cookies"
-  ],
+  "permissions": [],
   "host_permissions": [
     "https://admin.tcu.edu.tw/*"
   ],
@@ -26,8 +24,10 @@
   ],
   "icons": {
     "16": "icon16.png",
+    "32": "icon32.png",
     "48": "icon48.png",
-    "128": "icon128.png"
+    "128": "icon128.png",
+    "400": "icon.png"
   },
   "web_accessible_resources": [
     {

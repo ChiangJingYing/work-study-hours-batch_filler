@@ -94,12 +94,7 @@ window.BatchUtils = {
             fieldNames.forEach(name => {
                 const input = container.querySelector(`input[name="${name}"]`);
                 if (input) {
-                    // for development let sdata static as 1150228 
-                    if (name === 'sdate') {
-                        data[name] = '1150228';
-                    } else {
-                        data[name] = input.value;
-                    }
+                    data[name] = input.value;
                 } else {
                     data[name] = '';
                 }

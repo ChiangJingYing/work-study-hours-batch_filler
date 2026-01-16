@@ -11,9 +11,16 @@
   ],
   "content_scripts": [
     {
-      "matches": ["https://admin.tcu.edu.tw/TCUstweb/tad/TA/AstWork.php?*"],
-      "js": ["content.js"],
-      "css": ["styles.css"],
+      "matches": [
+        "https://admin.tcu.edu.tw/TCUstweb/tad/TA/AstWork.php?*"
+      ],
+      "js": [
+        "utils.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
       "run_at": "document_end"
     }
   ],
@@ -21,5 +28,15 @@
     "16": "icon16.png",
     "48": "icon48.png",
     "128": "icon128.png"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "calendar_icon.png"
+      ],
+      "matches": [
+        "https://admin.tcu.edu.tw/*"
+      ]
+    }
+  ]
 }

@@ -14,6 +14,10 @@
       ],
       "js": [
         "utils.js",
+        "calendarManager.js",
+        "autoFillManager.js",
+        "previewManager.js",
+        "uiManager.js",
         "content.js"
       ],
       "css": [

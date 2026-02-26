@@ -81,7 +81,7 @@ window.BatchUtils = {
     // 提取表單資料
     extractFormData: function () {
         try {
-            const xpath = '/html/body/div/form/div/div/div[3]';
+            const xpath = '/html/body/form/div/div/div[3]';
             const container = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
 
             if (!container) {

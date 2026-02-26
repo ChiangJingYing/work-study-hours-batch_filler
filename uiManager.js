@@ -9,7 +9,7 @@ const UIManager = {
 
     replaceButton: function () {
         try {
-            const xpath = '/html/body/div/form/div/div/div[3]/input[1]';
+            const xpath = '/html/body/form/div/div/div[3]/input[1]';
             const button = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
             if (button) {
                 const newButton = button.cloneNode(true);

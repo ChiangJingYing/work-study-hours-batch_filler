@@ -81,7 +81,7 @@ window.BatchUtils = {
     // 提取表單資料
     extractFormData: function () {
         try {
-            const xpath = '/html/body/form/div/div/div[3]';
+            const xpath = '/html/body/div[2]/form';
             const container = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
 
             if (!container) {
@@ -89,7 +89,7 @@ window.BatchUtils = {
             }
 
             const data = {};
-            const fieldNames = ['sAplyNo', 'sdate', 'wfswDep', 'rfrowno', 'wfswyy', 'wfswsm', 'wRsCnt', 'sfAstTp'];
+            const fieldNames = ['sAplyNo', 'sdate', 'wfswDep', 'rfrowno', 'wfswyy', 'wfswsm', 'wRsCnt', 'sfAstTp', 'wCortDate'];
 
             fieldNames.forEach(name => {
                 const input = container.querySelector(`input[name="${name}"]`);

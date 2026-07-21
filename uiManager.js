@@ -1,33 +1,50 @@
 const UIManager = {
     init: function () {
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => this.replaceButton());
+        document.addEventListener('DOMContentLoaded', () => this.addBatchButton());
         } else {
-            this.replaceButton();
+        this.addBatchButton();
         }
     },
 
-    replaceButton: function () {
+    addBatchButton: function () {
         try {
-            const xpath = '/html/body/form/div/div/div[3]/input[1]';
-            const button = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-            if (button) {
-                const newButton = button.cloneNode(true);
-                newButton.removeAttribute('onclick');
+            const xpath = '/html/body/div[2]/form/div[1]/div[3]';
+            const buttonGroup = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+
+            if (buttonGroup) {
+                const existingButton = Array.from(buttonGroup.querySelectorAll('button')).find(button =>
+                    button.textContent && button.textContent.includes('批量填寫')
+                );
+
+                if (existingButton) {
+                    return;
+                }
+
+                const newButton = document.createElement('button');
                 newButton.setAttribute('type', 'button');
+                newButton.className = 'btn btn-batch-fill px-4';
+                newButton.innerHTML = '<i class="fa-solid fa-layer-group me-1"></i> 批量填寫';
                 newButton.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     e.stopImmediatePropagation();
                     this.openBatchTool();
                 }, { capture: true });
-                button.parentNode.replaceChild(newButton, button);
-                console.log('批量工具按鈕已替換');
+
+                const firstButton = buttonGroup.querySelector('button');
+                if (firstButton) {
+                    buttonGroup.insertBefore(newButton, firstButton);
+                } else {
+                    buttonGroup.appendChild(newButton);
+                }
+
+                console.log('批量填寫按鈕已新增');
             } else {
-                console.error('找不到目標按鈕');
+                console.error('找不到目標按鈕容器');
             }
         } catch (error) {
-            console.error('替換按鈕時發生錯誤:', error);
+            console.error('新增按鈕時發生錯誤:', error);
         }
     },
 
